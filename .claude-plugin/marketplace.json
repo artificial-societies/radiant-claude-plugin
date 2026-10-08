@@ -1,0 +1,15 @@
+{
+  "name": "artificial-societies",
+  "description": "Artificial Societies plugins for Claude.",
+  "owner": {
+    "name": "Artificial Societies",
+    "url": "https://societies.ai"
+  },
+  "plugins": [
+    {
+      "name": "societies-radiant",
+      "source": "./",
+      "description": "Draft, run and read out audience research in Radiant."
+    }
+  ]
+}

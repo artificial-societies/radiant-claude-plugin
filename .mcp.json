@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "radiant": {
+      "type": "http",
+      "url": "https://mcp.societies.ai/mcp"
+    }
+  }
+}
