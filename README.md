@@ -16,9 +16,11 @@ The plugin and the Radiant connector use the same server, `https://mcp.societies
 
 ### Claude and Cowork
 
-1. In Claude, open the [directory](https://claude.ai/directory) and search for **Radiant**.
+1. Open [Artificial Societies in Claude's connector directory](https://claude.ai/directory/artificial-societies). Radiant is listed under the company name.
 2. Click **Connect**.
 3. Sign in with your Radiant account and choose your organisation.
+
+On a Claude Team or Enterprise plan, a Claude Owner turns the connector on once for everyone in **Organization settings** > **Connectors**. If you see **Request** instead of **Connect**, click it to ask your Owners.
 
 ### Claude Code
 
