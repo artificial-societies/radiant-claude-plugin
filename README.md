@@ -45,26 +45,33 @@ Organisation admins can see every connected assistant on the **AI assistants** t
 
 ## What Claude can do
 
-The Radiant server has 22 tools. With **Read research**, Claude can use the 17 read-only tools:
+The Radiant server has 30 tools. With **Read research**, Claude can use the 18 read-only tools:
 
 | Area | Tools |
 | --- | --- |
 | Projects | `list_projects`, `get_project`, `search_project`, `get_org_context`, `get_limits` |
 | Surveys and results | `get_survey`, `get_question`, `analyze_responses`, `get_comments`, `list_runs` |
-| Personas and interviews | `find_personas`, `get_persona`, `list_interviews`, `get_interview` |
+| Personas and interviews | `find_personas`, `get_persona`, `list_interviews`, `get_interview`, `get_interview_plan` |
 | Focus groups and drafts | `get_focus_group`, `get_survey_draft`, `get_operation` |
 
-With **Read and run research**, Claude can also use these 5 tools:
+With **Read and run research**, Claude can also use these 12 tools:
 
 | Tool | What it does | Spends credits |
 | --- | --- | --- |
 | `create_survey_draft` | Drafts a survey from a brief | No |
+| `update_survey_draft` | Changes a survey draft in place | No |
 | `create_focus_group_draft` | Drafts a focus group from a brief | No |
+| `update_focus_group_draft` | Changes a focus group draft in place | No |
+| `create_interview_plan` | Plans interviews with several personas around your research questions | No |
+| `update_interview_plan` | Changes an interview plan that hasn't run | No |
+| `save_interview_report` | Saves Claude's report next to a plan's interviews in Radiant | No |
 | `interview_persona` | Sends one message to a persona and returns the reply | Up to 1 interview credit per message |
+| `run_interview_plan` | Runs every interview in a plan | 1 interview credit per question each person is asked |
+| `follow_up_interview_plan` | Asks everyone in a plan up to 3 more questions | 1 interview credit per question each person is asked |
 | `run_survey` | Runs a survey draft, or submits it for an admin's approval | Yes, the exact cost shown on the draft |
 | `start_focus_group` | Starts a drafted focus group | 1 focus group credit |
 
-Claude asks for your confirmation before it calls `run_survey` or `start_focus_group`.
+Claude asks for your confirmation before it calls `run_survey`, `start_focus_group` or `run_interview_plan`.
 
 ## Skills
 
