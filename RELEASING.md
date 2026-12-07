@@ -66,5 +66,5 @@ When the server adds or removes a tool, run `node scripts/sync.mjs --radiant ~/D
 
 ## Known limits
 
-- `mcp.json` has no `extensions.com.openai.auth` block, though OpenAI's docs show one. Codex CLI 0.174 ignores a server that has it. ChatGPT and Codex find the OAuth settings through the server's discovery documents instead.
+- ChatGPT's portal rejects a package whose `mcp.json` has no `extensions.com.openai.auth` block, but Codex CLI 0.174 ignores any server that has an `extensions` key. So the committed `mcp.json` has no auth block, and the script adds one only to the copy in the ZIP: OAuth with CIMD, plus the authorize and token URLs from `mcpServer` in `plugin.config.json`.
 - ChatGPT can't take a server URL change through an update. A new server URL needs a new plugin, or OpenAI support.

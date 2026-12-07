@@ -11,7 +11,14 @@
     "url": "https://societies.ai"
   },
   "license": "MIT",
-  "keywords": ["research", "surveys", "focus-groups", "interviews", "personas", "market-research"],
+  "keywords": [
+    "research",
+    "surveys",
+    "focus-groups",
+    "interviews",
+    "personas",
+    "market-research"
+  ],
   "websiteUrl": "https://societies.ai",
   "repository": "https://github.com/artificial-societies/radiant-claude-plugin",
   "documentationUrl": "https://github.com/artificial-societies/radiant-claude-plugin#readme",
@@ -21,7 +28,9 @@
   "logo": "./assets/logo.png",
   "mcpServer": {
     "key": "radiant",
-    "url": "https://mcp.societies.ai/mcp"
+    "url": "https://mcp.societies.ai/mcp",
+    "authorizationUrl": "https://signin.societies.ai/oauth2/authorize",
+    "tokenUrl": "https://signin.societies.ai/oauth2/token"
   },
   "examplePrompts": [
     "List my Radiant projects and summarise the results of the most recent survey.",

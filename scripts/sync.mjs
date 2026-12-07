@@ -1,6 +1,16 @@
 #!/usr/bin/env node
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -183,11 +193,10 @@ function openAiPlugin(c) {
   };
 }
 
-function openAiMcp(c) {
-  return {
-    $schema: MCP_SCHEMA,
-    mcpServers: { [c.mcpServer.key]: { type: "streamable-http", url: c.mcpServer.url } },
-  };
+function openAiMcp(c, auth = null) {
+  const server = { type: "streamable-http", url: c.mcpServer.url };
+  if (auth) server.extensions = { "com.openai": { auth } };
+  return { $schema: MCP_SCHEMA, mcpServers: { [c.mcpServer.key]: server } };
 }
 
 function codexMarketplace(c) {
@@ -234,7 +243,9 @@ function checkConfig(c) {
   for (const key of ["websiteUrl", "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl"]) {
     if (!/^https:\/\//.test(c[key] ?? "")) problems.push(`${key} must be an HTTPS URL`);
   }
-  if (!/^https:\/\//.test(c.mcpServer.url)) problems.push("mcpServer.url must be an HTTPS URL");
+  for (const key of ["url", "authorizationUrl", "tokenUrl"]) {
+    if (!/^https:\/\//.test(c.mcpServer[key] ?? "")) problems.push(`mcpServer.${key} must be an HTTPS URL`);
+  }
 
   const prompts = c.examplePrompts.slice(0, DEFAULT_PROMPTS);
   if (new Set(prompts).size !== prompts.length) problems.push(`The first ${DEFAULT_PROMPTS} examplePrompts must be different`);
@@ -419,8 +430,21 @@ function buildOpenAiZip(c) {
   mkdirSync(dist, { recursive: true });
   const name = `${c.name}-${c.version}.zip`;
   rmSync(join(dist, name), { force: true });
-  const entries = OPENAI_PACKAGE.filter((entry) => existsSync(join(ROOT, entry)));
-  execFileSync("zip", ["-q", "-X", "-r", join(dist, name), ...entries, "-x", "*.DS_Store"], { cwd: ROOT });
+  const stage = mkdtempSync(join(tmpdir(), "radiant-openai-"));
+  try {
+    const entries = OPENAI_PACKAGE.filter((entry) => existsSync(join(ROOT, entry)));
+    for (const entry of entries) cpSync(join(ROOT, entry), join(stage, entry), { recursive: true });
+    const mcp = openAiMcp(c, {
+      type: "oauth",
+      client: { mode: "cimd" },
+      authorizationUrl: c.mcpServer.authorizationUrl,
+      tokenUrl: c.mcpServer.tokenUrl,
+    });
+    writeFileSync(join(stage, "mcp.json"), `${JSON.stringify(mcp, null, 2)}\n`);
+    execFileSync("zip", ["-q", "-X", "-r", join(dist, name), ...entries, "-x", "*.DS_Store"], { cwd: stage });
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
   console.log(`Built the ChatGPT package: dist/${name}`);
 }
 
