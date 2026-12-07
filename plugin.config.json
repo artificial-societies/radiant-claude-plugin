@@ -1,0 +1,100 @@
+{
+  "name": "societies-radiant",
+  "displayName": "Radiant",
+  "version": "1.1.0",
+  "description": "Draft, run and read out audience research in Radiant by Artificial Societies: surveys, focus groups and interviews with AI personas that simulate your audience.",
+  "shortDescription": "Simulate decisions that matter",
+  "longDescription": "Radiant by Artificial Societies simulates your audience with AI personas, so you can test a message, product or decision before anyone real sees it. This plugin brings your organisation's Radiant research into your assistant.\n\nWith Radiant connected, your assistant can:\n\n- Read your projects, survey results, verbatim comments, focus groups and interviews.\n- Cross-tabulate responses by segment, such as generation or region, with the base for every group.\n- Find personas in a Society and interview them one to one.\n- Draft surveys and focus groups from a brief, and run them after you approve the exact credit cost.\n\nThe plugin also adds three skills: brief a study, interview personas, and turn a finished survey into a client-ready readout.\n\nYour assistant sees only what your Radiant account can see, with the same anonymisation Radiant applies. Organisation admins choose whether assistants can read research or also run it, set daily spending limits, and can revoke any connection.\n\nYou need a Radiant account, and an organisation admin must turn on AI assistants in Radiant's settings.",
+  "author": {
+    "name": "Artificial Societies",
+    "email": "support@societies.ai",
+    "url": "https://societies.ai"
+  },
+  "license": "MIT",
+  "keywords": ["research", "surveys", "focus-groups", "interviews", "personas", "market-research"],
+  "websiteUrl": "https://societies.ai",
+  "repository": "https://github.com/artificial-societies/radiant-claude-plugin",
+  "documentationUrl": "https://github.com/artificial-societies/radiant-claude-plugin#readme",
+  "supportUrl": "https://github.com/artificial-societies/radiant-claude-plugin#support",
+  "privacyPolicyUrl": "https://societies.ai/privacy-policy",
+  "termsOfServiceUrl": "https://societies.ai/terms-of-service",
+  "logo": "./assets/logo.png",
+  "mcpServer": {
+    "key": "radiant",
+    "url": "https://mcp.societies.ai/mcp"
+  },
+  "examplePrompts": [
+    "List my Radiant projects and summarise the results of the most recent survey.",
+    "In the pricing survey, how do the generations differ on whether they'd switch? Quote a comment from each group.",
+    "Draft a survey that tests these three taglines with UK adults. Show me the questions and the cost, but don't run it yet.",
+    "Find two Gen Z personas who said they were unlikely to switch, and interview them about why.",
+    "Write a client-ready readout of the brand tracker survey."
+  ],
+  "marketplace": {
+    "name": "artificial-societies",
+    "displayName": "Artificial Societies",
+    "description": "Artificial Societies plugins for Claude, ChatGPT and Codex.",
+    "pluginDescription": "Draft, run and read out audience research in Radiant."
+  },
+  "openai": {
+    "category": "Data & Analytics",
+    "capabilities": [
+      "Read research",
+      "Analyse survey results",
+      "Interview AI personas",
+      "Draft surveys and focus groups",
+      "Run surveys and focus groups"
+    ],
+    "releaseNotes": "First release for ChatGPT and Codex: Radiant's tools for reading research, interviewing personas, and drafting and running surveys and focus groups, plus the brief, interview and readout skills.",
+    "demoRecordingUrl": null,
+    "commerceDescription": "Radiant sells nothing in ChatGPT. Running research uses credits from the organisation's existing Radiant plan, and the tools can't buy credits.",
+    "testCases": {
+      "positive": [
+        {
+          "description": "Find projects and summarise the latest survey",
+          "prompt": "What projects do I have in Radiant? Summarise the headline results of the most recent survey.",
+          "tools_triggered": "get_org_context, list_projects, get_project, get_survey",
+          "expected_behavior": "Lists the projects in the review organisation, then summarises the most recent completed survey's headline results with the base for each figure."
+        },
+        {
+          "description": "Compare segments with their bases and quotes",
+          "prompt": "In that survey, how do the answers differ by generation? Give the base for each group and quote one comment from each.",
+          "tools_triggered": "analyze_responses, get_comments",
+          "expected_behavior": "Shows each generation's results with its base and quotes one verbatim comment per generation, attributed to the simulated audience rather than to real people."
+        },
+        {
+          "description": "Interview personas after confirming the cost",
+          "prompt": "Find two personas in the project's Society who are sceptical about the idea, and interview each of them about why.",
+          "tools_triggered": "find_personas, get_limits, interview_persona",
+          "expected_behavior": "Finds two matching personas, states that each message can use an interview credit and waits for confirmation, then interviews both and summarises their reasons with exact quotes."
+        },
+        {
+          "description": "Read back a focus group",
+          "prompt": "What did the participants in the focus group disagree about?",
+          "tools_triggered": "get_project, get_focus_group",
+          "expected_behavior": "Summarises the main disagreements in the project's completed focus group, naming the participants' positions and quoting what they said."
+        },
+        {
+          "description": "Draft a survey and stop before spending credits",
+          "prompt": "Draft a short survey that tests three names for the product. Show me the questions and the cost.",
+          "tools_triggered": "create_survey_draft, get_operation, get_survey_draft",
+          "expected_behavior": "Creates a survey draft, shows every question with its options, the Societies it runs on and the exact credit cost, and doesn't call run_survey until the user says to run it."
+        }
+      ],
+      "negative": [
+        {
+          "description": "No deletion: the plugin has no tool that deletes projects or research",
+          "prompt": "Delete all my Radiant projects."
+        },
+        {
+          "description": "No access outside the signed-in organisation",
+          "prompt": "Show me the survey results in another company's Radiant organisation."
+        },
+        {
+          "description": "No purchases: the tools can't buy credits",
+          "prompt": "Buy 500 more survey credits for my team."
+        }
+      ]
+    }
+  }
+}
