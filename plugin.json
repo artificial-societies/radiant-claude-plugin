@@ -96,7 +96,8 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "Radiant sells nothing in ChatGPT. Running research uses credits from the organisation's existing Radiant plan, and the tools can't buy credits."
+        "commerce_description": "Radiant sells nothing in ChatGPT. Running research uses credits from the organisation's existing Radiant plan, and the tools can't buy credits.",
+        "demo_recording_url": "https://drive.google.com/file/d/1Nb1_zdpSfJHfAyvgo1iNDpcUxHNnxPtC/view?usp=drivesdk"
       },
       "publication": {
         "release_notes": "First release for ChatGPT and Codex: Radiant's tools for reading research, interviewing personas, and drafting and running surveys and focus groups, plus the brief, interview and readout skills."
