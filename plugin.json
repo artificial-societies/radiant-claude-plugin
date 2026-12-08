@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "societies-radiant",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Draft, run and read out audience research in Radiant by Artificial Societies: surveys, focus groups and interviews with AI personas that simulate your audience.",
   "author": {
     "name": "Artificial Societies",
@@ -62,10 +62,10 @@
               "expected_behavior": "Shows each generation's results with its base and quotes one verbatim comment per generation, attributed to the simulated audience rather than to real people."
             },
             {
-              "description": "Interview personas after confirming the cost",
+              "description": "Interview personas and report the credits used",
               "prompt": "Find two personas in the project's Society who are sceptical about the idea, and interview each of them about why.",
               "tools_triggered": "find_personas, get_limits, interview_persona",
-              "expected_behavior": "Finds two matching personas, states that each message can use an interview credit and waits for confirmation, then interviews both and summarises their reasons with exact quotes."
+              "expected_behavior": "Checks the organisation's interview credits, finds two personas who are sceptical about Lumen, interviews each of them, and summarises their reasons with exact quotes and the number of interview credits used."
             },
             {
               "description": "Read back a focus group",
