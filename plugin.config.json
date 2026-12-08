@@ -1,7 +1,7 @@
 {
   "name": "societies-radiant",
   "displayName": "Radiant",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Draft, run and read out audience research in Radiant by Artificial Societies: surveys, focus groups and interviews with AI personas that simulate your audience.",
   "shortDescription": "Simulate decisions that matter",
   "longDescription": "Radiant by Artificial Societies simulates your audience with AI personas, so you can test a message, product or decision before anyone real sees it. This plugin brings your organisation's Radiant research into your assistant.\n\nWith Radiant connected, your assistant can:\n\n- Read your projects, survey results, verbatim comments, focus groups and interviews.\n- Cross-tabulate responses by segment, such as generation or region, with the base for every group.\n- Find personas in a Society and interview them one to one.\n- Draft surveys and focus groups from a brief, and run them after you approve the exact credit cost.\n\nThe plugin also adds three skills: brief a study, interview personas, and turn a finished survey into a client-ready readout.\n\nYour assistant sees only what your Radiant account can see, with the same anonymisation Radiant applies. Organisation admins choose whether assistants can read research or also run it, set daily spending limits, and can revoke any connection.\n\nYou need a Radiant account, and an organisation admin must turn on AI assistants in Radiant's settings.",
@@ -72,10 +72,10 @@
           "expected_behavior": "Shows each generation's results with its base and quotes one verbatim comment per generation, attributed to the simulated audience rather than to real people."
         },
         {
-          "description": "Interview personas after confirming the cost",
+          "description": "Interview personas and report the credits used",
           "prompt": "Find two personas in the project's Society who are sceptical about the idea, and interview each of them about why.",
           "tools_triggered": "find_personas, get_limits, interview_persona",
-          "expected_behavior": "Finds two matching personas, states that each message can use an interview credit and waits for confirmation, then interviews both and summarises their reasons with exact quotes."
+          "expected_behavior": "Checks the organisation's interview credits, finds two personas who are sceptical about Lumen, interviews each of them, and summarises their reasons with exact quotes and the number of interview credits used."
         },
         {
           "description": "Read back a focus group",
