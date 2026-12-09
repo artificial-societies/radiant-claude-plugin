@@ -35,14 +35,11 @@ The first time Claude calls a Radiant tool, Claude Code asks you to sign in. If 
 
 ### ChatGPT
 
-Radiant isn't in ChatGPT's plugin directory yet. Until it is, add the server as a custom MCP server:
+1. Open [Radiant in ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b16f35a33d881919e8bcb947239a55d).
+2. Select **Install plugin**, and then select **Connect**.
+3. Sign in with your Radiant account and choose your organisation.
 
-1. In ChatGPT, open **Plugins**, select **+**, and then select **Add custom MCP server**.
-2. Name it Radiant, and under **Connection**, enter `https://mcp.societies.ai/mcp`. Choose OAuth for authentication.
-3. Select **I understand and want to continue**, and then select **Create as a plugin**.
-4. Sign in with your Radiant account and choose your organisation.
-
-Custom MCP servers with full access are available on ChatGPT Business, Enterprise and Edu, where admins and owners add them for the workspace. On ChatGPT Pro, a custom server can only read. A custom server gives you Radiant's tools but not this plugin's skills.
+On ChatGPT Enterprise and Edu, an admin enables Radiant once for the workspace in **Admin Console** > **Plugins**. ChatGPT Business workspaces have it on by default.
 
 ### Codex
 
