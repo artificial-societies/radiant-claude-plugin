@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "societies-radiant",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Draft, run and read out audience research in Radiant by Artificial Societies: surveys, focus groups and interviews with AI personas that simulate your audience.",
   "author": {
     "name": "Artificial Societies",
@@ -24,13 +24,14 @@
       "interface": {
         "displayName": "Radiant",
         "shortDescription": "Simulate decisions that matter",
-        "longDescription": "Radiant by Artificial Societies simulates your audience with AI personas, so you can test a message, product or decision before anyone real sees it. This plugin brings your organisation's Radiant research into your assistant.\n\nWith Radiant connected, your assistant can:\n\n- Read your projects, survey results, verbatim comments, focus groups and interviews.\n- Cross-tabulate responses by segment, such as generation or region, with the base for every group.\n- Find personas in a Society and interview them one to one.\n- Draft surveys and focus groups from a brief, and run them after you approve the exact credit cost.\n\nThe plugin also adds three skills: brief a study, interview personas, and turn a finished survey into a client-ready readout.\n\nYour assistant sees only what your Radiant account can see, with the same anonymisation Radiant applies. Organisation admins choose whether assistants can read research or also run it, set daily spending limits, and can revoke any connection.\n\nYou need a Radiant account, and an organisation admin must turn on AI assistants in Radiant's settings.",
+        "longDescription": "Radiant by Artificial Societies simulates your audience with AI personas, so you can test a message, product or decision before anyone real sees it. This plugin brings your organisation's Radiant research into your assistant.\n\nWith Radiant connected, your assistant can:\n\n- Read your projects, survey results, verbatim comments, focus groups and interviews.\n- Cross-tabulate responses by segment, such as generation or region, with the base for every group.\n- Find personas in a Society and interview them one to one.\n- Set up a project with the Societies it needs.\n- Draft surveys and focus groups from a brief, and run them after you approve the exact credit cost.\n\nThe plugin also adds three skills: brief a study, interview personas, and turn a finished survey into a client-ready readout.\n\nYour assistant sees only what your Radiant account can see, with the same anonymisation Radiant applies. Organisation admins choose whether assistants can read research or also run it, set daily spending limits, and can revoke any connection.\n\nYou need a Radiant account, and an organisation admin must turn on AI assistants in Radiant's settings.",
         "developerName": "Artificial Societies",
         "category": "Data & Analytics",
         "capabilities": [
           "Read research",
           "Analyse survey results",
           "Interview AI personas",
+          "Set up projects and Societies",
           "Draft surveys and focus groups",
           "Run surveys and focus groups"
         ],
@@ -100,7 +101,7 @@
         "demo_recording_url": "https://drive.google.com/file/d/1Nb1_zdpSfJHfAyvgo1iNDpcUxHNnxPtC/view?usp=drivesdk"
       },
       "publication": {
-        "release_notes": "First release for ChatGPT and Codex: Radiant's tools for reading research, interviewing personas, and drafting and running surveys and focus groups, plus the brief, interview and readout skills."
+        "release_notes": "Adds three tools: list the organisation's Societies, create a project, and add Societies to a project. The brief skill now sets up a project, or adds the right Society, when the research needs one. Survey results now include each question's block and stimulus."
       }
     }
   }

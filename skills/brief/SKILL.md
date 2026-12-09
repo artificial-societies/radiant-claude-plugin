@@ -10,8 +10,17 @@ Turn a loose request into a Radiant draft that someone can review, refine and ru
 ## Before you start
 
 1. Call `get_org_context` and use its terms throughout: a run is a **Simulation**, one persona's answer is a **Response**, the audience is a **Society** of **AI personas**, and the platform is **Radiant**.
-2. Find the project. If the conversation already names a project, use its `projectId`. Otherwise ask which project, then confirm it with `list_projects`.
+2. Find the project. If the conversation already names a project, use its `projectId`. Otherwise ask which project, then confirm it with `list_projects`. If the research belongs in a new project, see [Set up a project](#set-up-a-project).
 3. Call `get_project` to see the project's Societies, their views and segments, and any drafts that already exist. If a draft already covers the request, offer to change it instead of starting another (see [Change the draft](#change-the-draft)).
+4. If the audience the user wants isn't one of the project's Societies, call `list_societies` and offer to add the right one with `add_societies_to_project`. Add it only after the user agrees.
+
+### Set up a project
+
+Create a project only when the user asks for one or agrees to one. Creating a project and adding Societies are free.
+
+1. Call `list_societies` and suggest the Societies that match the audience. Show each one's persona count.
+2. Call `create_project` with the name the user chose and the `societyIds` they agreed to. Everyone in the organisation can open the project unless the user asks for a private one.
+3. Use the new project's `projectId` from here on.
 
 ## Choose the method
 

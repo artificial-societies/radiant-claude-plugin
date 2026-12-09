@@ -65,19 +65,21 @@ Organisation admins can see every connected assistant on the **AI assistants** t
 ## What your assistant can do
 
 <!-- tools:start -->
-The Radiant server has 24 tools. With **Read research**, your assistant can use the 17 read-only tools:
+The Radiant server has 27 tools. With **Read research**, your assistant can use the 18 read-only tools:
 
 | Area | Tools |
 | --- | --- |
-| Projects | `list_projects`, `get_project`, `search_project`, `get_org_context`, `get_limits` |
+| Projects and Societies | `list_projects`, `get_project`, `search_project`, `list_societies`, `get_org_context`, `get_limits` |
 | Surveys and results | `get_survey`, `get_question`, `analyze_responses`, `get_comments`, `list_runs` |
 | Personas and interviews | `find_personas`, `get_persona`, `list_interviews`, `get_interview` |
 | Focus groups and drafts | `get_focus_group`, `get_survey_draft`, `get_operation` |
 
-With **Read and run research**, your assistant can also use these 7 tools:
+With **Read and run research**, your assistant can also use these 9 tools:
 
 | Tool | What it does | Spends credits |
 | --- | --- | --- |
+| `create_project` | Creates a project, optionally with Societies | No |
+| `add_societies_to_project` | Adds Societies to a project | No |
 | `create_survey_draft` | Drafts a survey from a brief | No |
 | `update_survey_draft` | Changes a survey draft in place | No |
 | `create_focus_group_draft` | Drafts a focus group from a brief | No |
