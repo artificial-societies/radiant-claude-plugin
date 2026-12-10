@@ -65,13 +65,14 @@ Organisation admins can see every connected assistant on the **AI assistants** t
 ## What your assistant can do
 
 <!-- tools:start -->
-The Radiant server has 27 tools. With **Read research**, your assistant can use the 18 read-only tools:
+The Radiant server has 29 tools. With **Read research**, your assistant can use the 20 read-only tools:
 
 | Area | Tools |
 | --- | --- |
 | Projects and Societies | `list_projects`, `get_project`, `search_project`, `list_societies`, `get_org_context`, `get_limits` |
 | Surveys and results | `get_survey`, `get_question`, `analyze_responses`, `get_comments`, `list_runs` |
 | Personas and interviews | `find_personas`, `get_persona`, `list_interviews`, `get_interview` |
+| Research Assistant chats | `list_assistant_chats`, `get_assistant_chat` |
 | Focus groups and drafts | `get_focus_group`, `get_survey_draft`, `get_operation` |
 
 With **Read and run research**, your assistant can also use these 9 tools:
